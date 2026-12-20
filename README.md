@@ -113,7 +113,7 @@ Five layers of safety: **dry run by default** · **signed, expiring links** (a f
 The demo runs the real code against a simulated AWS account ([moto](https://github.com/getmoto/moto)). It plants 22 leaks next to healthy resources that must not be flagged, then scans, summarizes, approves one fix end to end, and scans again.
 
 ```bash
-git clone https://github.com/fatimahaneef-tech/leakhound-aws-finops.git
+git clone https://github.com/fatimahaneef-tech/leakhound-genai-finops-aws
 cd leakhound-aws-finops
 python3 -m venv .venv && source .venv/bin/activate
 make install          # pip install -r requirements-dev.txt
