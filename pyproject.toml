@@ -1,0 +1,23 @@
+[project]
+name = "leakhound"
+version = "1.0.0"
+description = "Finds, explains and safely fixes AWS cost leaks."
+requires-python = ">=3.12"
+dependencies = ["boto3>=1.35"]
+
+[tool.ruff]
+line-length = 170
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP"]
+ignore = ["S101", "S105", "S106", "S311", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E402"]
+"src/leakhound/report.py" = ["E501"]
+"demo/*" = ["E402", "S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "demo", "tests"]

@@ -1,0 +1,7 @@
+alert_email          = "you@example.com"
+region               = "us-east-1"
+scan_regions         = ["us-east-1", "eu-west-1"]
+dry_run              = true                       # flip to false once you trust the findings
+bedrock_model_id     = ""                         # e.g. a Claude Haiku inference profile ID enabled in Bedrock
+enable_cost_explorer = true
+monthly_budget_usd   = 0                          # e.g. 500 to add an AWS Budget

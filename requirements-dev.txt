@@ -1,0 +1,4 @@
+-r requirements.txt
+moto[ec2,s3,sns,ssm,dynamodb,cloudwatch,elbv2,sts]>=5.0
+pytest>=8
+ruff>=0.6

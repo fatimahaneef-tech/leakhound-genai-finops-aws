@@ -1,0 +1,48 @@
+name: deploy
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: plan or apply
+        type: choice
+        options: [plan, apply]
+        default: plan
+permissions:
+  contents: read
+  id-token: write   # GitHub OIDC → AWS, no stored keys
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    environment: aws
+    defaults:
+      run:
+        working-directory: infra/terraform
+    env:
+      TF_VAR_alert_email: ${{ vars.ALERT_EMAIL }}
+      TF_VAR_bedrock_model_id: ${{ vars.BEDROCK_MODEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Write backend config
+        run: |
+          cat > envs/backend.hcl <<CFG
+          bucket       = "${{ vars.TF_STATE_BUCKET }}"
+          key          = "leakhound/terraform.tfstate"
+          region       = "${{ vars.AWS_REGION || 'us-east-1' }}"
+          use_lockfile = true
+          encrypt      = true
+          CFG
+      - run: terraform init -backend-config=envs/backend.hcl
+      - run: terraform plan -out=tfplan
+      - if: inputs.action == 'apply'
+        run: terraform apply -auto-approve tfplan
+      - if: inputs.action == 'apply'
+        name: Smoke test, run one scan now
+        run: aws lambda invoke --function-name leakhound-scanner --cli-read-timeout 900 out.json && cat out.json

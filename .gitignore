@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+demo/output/
+demo/no-default-amis.json
+tests/.no-amis.json
+infra/terraform/.terraform/
+infra/terraform/.build/
+infra/terraform/*.tfstate*
+infra/terraform/envs/*.tfvars
+infra/terraform/envs/backend.hcl
+infra/terraform/tfplan
+out.json
